@@ -68,12 +68,13 @@ a{color:var(--teal)}a:focus-visible,button:focus-visible{outline:3px solid var(-
     <div class="ctas">
       <a class="btn solid" href="#dashboards">See the dashboards</a>
       <a class="btn" href="https://www.linkedin.com/in/srikanth-vislavath-29795914b/">LinkedIn</a>
+      <a class="btn" href="https://github.com/srikanth-vislavath">GitHub</a>
     </div>
   </div>
   <figure class="chartcard" style="margin:0">
     <h2>Four measured results, before and after</h2>
     <p>Each line is one problem I owned, from its starting point to where it ended.</p>
-    <div class="fig" id="slope" role="img" aria-label="Weekly manual reporting fell from 23 hours to under 2; AI certification completion rose from 16% to 98%; weekly GTM forecast prep fell from 2 hours to 5 minutes; CRM data quality rose from 61% to 89%."><svg></svg></div>
+    <div class="fig" id="slope" role="img" aria-label="Weekly manual reporting fell from 23 hours to under 2; org-wide AI training adoption rose from 28% to 100%; weekly GTM forecast prep fell from 2 hours to 5 minutes; CRM data quality rose from 61% to 89%."><svg></svg></div>
     <div class="legend"><span><i style="background:var(--claret)"></i>Before</span><span><i style="background:var(--teal)"></i>After</span></div>
   </figure>
 </div></section>
@@ -217,6 +218,7 @@ footer{padding:22px 0;font-size:14px;color:var(--mute)}
     <div class="row"><span>srikanth.vislavath2026@gmail.com</span><button class="copy" data-copy="srikanth.vislavath2026@gmail.com">Copy email</button></div>
     <div class="row"><span>+91 81870 40001</span><button class="copy" data-copy="+918187040001">Copy number</button></div>
     <div class="row"><a href="https://www.linkedin.com/in/srikanth-vislavath-29795914b/">linkedin.com/in/srikanth-vislavath-29795914b</a></div>
+    <div class="row"><a href="https://github.com/srikanth-vislavath">github.com/srikanth-vislavath</a></div>
   </div>
 </div></section>
 <footer><div class="wrap">© 2026 Srikanth Vislavath · Hyderabad, India</div></footer>
@@ -235,7 +237,7 @@ const D=[
   li:['MQL-to-SQL conversion rate and lead velocity by stage.','Lead source and campaign performance, joined to post-purchase data.','Lead age and product interest for prioritising follow-up.'],tags:['MQL','SQL','Conversion rate','Lead velocity','Campaign performance']},
  {d:'mkt',t:'Prospect Engagement & Events',p:'Automated report joining prospect resource clicks, lead age and product interest with post-purchase data, plus event registered-vs-attended reporting.',tags:['Resource clicks','Lead age','Registered vs attended']},
  {d:'hr',t:'Resource Management',p:'Enterprise Power BI model on 17 Snowflake tables tracking 71 KPIs for delivery resources with nightly refresh. Cut weekly manual reporting from 23 hours to under 2.',tags:['Headcount','Utilisation','Allocation','Nightly refresh']},
- {d:'hr',t:'Training & Certification',p:'Org-wide view of ServiceNow University training and certifications: who is certified, completion, and lagging teams. Its L100–L400 AI certification tracker and automated alerts lifted completion from 16% to 98%.',tags:['Certification status','Training completion','Lagging teams','AI L100–L400']},
+ {d:'hr',t:'Training & Certification',p:'Org-wide view of ServiceNow University training and certifications: who is certified, completion, and lagging teams. Its L100–L400 AI certification tracker and automated alerts drove org-wide AI training adoption from 28% to 100%.',tags:['Certification status','Training completion','Lagging teams','AI L100–L400']},
  {d:'ren',t:'Renewal Summary & Forecast',p:'Upcoming renewals and the renewal forecast on an MCP-connected semantic model, showing expected renewal value, net growth and retention before the quarter closes.',tags:['ACV','NNACV','Upsell','Downsell & loss','GRR','NRR','cRPO']},
  {d:'ren',t:'Renewal Usage & Package Adoption',p:'Renewal packages created at user and account level, cut by creator, used to track and drive adoption in Platform Analytics.',tags:['Platform Analytics','Adoption']},
  {d:'ren',t:'Learning Credits',p:'Credits purchased, consumed, available and expiring per customer and partner account. Powered an email campaign to accounts with credits expiring in 90 days, which drove adoption and new credit purchases.',tags:['Expiring in 90 days','Adoption','Upsell']},
@@ -273,7 +275,7 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
 
 const ROWS=[
  {k:'Weekly manual reporting',a:'23 hrs',b:'< 2 hrs',va:100,vb:8},
- {k:'AI certification completion',a:'16%',b:'98%',va:16,vb:98},
+ {k:'AI training adoption',a:'28%',b:'100%',va:28,vb:100},
  {k:'Weekly GTM forecast prep',a:'2 hrs',b:'5 min',va:100,vb:4},
  {k:'CRM data quality',a:'61%',b:'89%',va:61,vb:89}
 ];
