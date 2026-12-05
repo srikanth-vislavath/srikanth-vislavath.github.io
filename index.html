@@ -226,8 +226,8 @@ footer{padding:22px 0;font-size:14px;color:var(--mute)}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DOM={sales:'Sales analytics',mkt:'Marketing analytics',hr:'HR & workforce analytics',ren:'Renewal & customer analytics'};
 const D=[
- {d:'sales',t:'Incentive Compensation Report',p:'One view of what each rep earns across every incentive plan, built on NNACV bookings, with payout by rep, team and region against quotas designed by the planning team.',formula:1,
-  li:['BU plans: extra incentives on deals for specific products.','Partner-driven incentives on NNACV from deals closed with partners.','SPIFFs: short-term bonuses tracked alongside the core plans.'],tags:['NNACV','Quota attainment','SPIFF','Partner incentives']},
+ {d:'sales',t:'Incentive Compensation Report',p:'Built a single view of what each sales rep earns across every incentive plan, using NNACV bookings, with quota attainment and payout by rep, team and region against quotas set by the planning team.',
+  li:['Base commission for every rep.','BU product plans with extra incentives on specific products.','Partner-driven incentives on deals closed with partners.','SPIFFs tracked alongside the core plans.'],tags:['NNACV','Quota attainment','SPIFF','Partner incentives']},
  {d:'sales',t:'Pipeline, Forecasting & Quota',p:'10+ dashboards and KPI scorecards with quarterly revenue forecasts, regional drill-through and near real-time rep-level attainment, used in weekly regional and monthly leadership reviews.',tags:['Pipeline coverage','Revenue forecast','Quota attainment','Rep performance']},
  {d:'sales',t:'GTM Forecast Summary',p:'Replaced a manual Excel forecast with an automated summary that merges the Excel inputs with Snowflake queries. A weekly report that took 2 hours to prepare is now a 5-minute read in Power BI.',tags:['Excel automation','Snowflake SQL','Power BI']},
  {d:'sales',t:'Automated QBR Report',p:'Turned messy Excel sheets into a clean QBR report for the sales team. Shaping is written in Power Query M and the report built in Power BI Desktop through MCP, so each quarter refreshes instead of being rebuilt.',tags:['Power Query M','Power BI Desktop','MCP']},
@@ -250,9 +250,8 @@ function drawTabs(){
 }
 function card(x){
   let extra='';
-  if(x.formula) extra+=`<div class="formula"><div><b>Base commission rate</b><code>Target incentive ÷ Quota</code></div><div><b>Base commission</b><code>NNACV × Base rate</code></div></div>`;
   if(x.funnel) extra+=`<div class="funnel" aria-label="Funnel stages">${['Lead','MQL','SQL','Opportunity','Closed-won'].map((s,i,a)=>`<div style="width:${100-i*14}%"><b>${s}</b><span>${['captured','marketing-qualified','sales-qualified','in pipeline','customer'][i]}</span></div>`).join('')}</div><p class="note">Funnel shape is illustrative; it shows the stages tracked, not real volumes.</p>`;
-  return `<article class="card${x.funnel||x.formula?' wide-ish':''}"><div class="dom">${esc(DOM[x.d])}</div><h3>${esc(x.t)}</h3>${x.status?`<div class="status">● ${esc(x.status)}</div>`:''}<p>${esc(x.p)}</p>${extra}${x.li?`<ul>${x.li.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}<div class="tags">${x.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></article>`;
+  return `<article class="card${''}"><div class="dom">${esc(DOM[x.d])}</div><h3>${esc(x.t)}</h3>${x.status?`<div class="status">● ${esc(x.status)}</div>`:''}<p>${esc(x.p)}</p>${extra}${x.li?`<ul>${x.li.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}<div class="tags">${x.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></article>`;
 }
 function drawGrid(){grid.innerHTML=D.filter(x=>cur==='all'||x.d===cur).map(card).join('')}
 tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;cur=b.dataset.k;drawTabs();drawGrid();try{localStorage.setItem('sv-tab',cur)}catch(_){}});
